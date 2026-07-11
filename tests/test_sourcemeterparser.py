@@ -42,10 +42,10 @@ class SourceMeterParserTest(unittest.TestCase):
 
         self.project_id = Project(name="zookeeper").save().id
         self.vcs_id = VCSSystem(url="http://test.de", project_id=self.project_id, repository_type="test").save().id
-        self.commit_id = Commit(revision_hash="2342", vcs_system_id=self.vcs_id).save()
-        self.file1 = File(path="contribs/CekiGulcu/AppenderTable.java", vcs_system_id=self.vcs_id).save()
-        self.file2 = File(path="contribs/LeosLiterak/TempFileAppender.java", vcs_system_id=self.vcs_id).save()
-        self.file3 = File(path="src/main/java/org/apache/log4j/AsyncAppender.java", vcs_system_id=self.vcs_id).save()
+        self.commit_id = Commit(revision_hash="2342", vcs_system_ids=[self.vcs_id]).save()
+        self.file1 = File(path="contribs/CekiGulcu/AppenderTable.java", vcs_system_ids=[self.vcs_id]).save()
+        self.file2 = File(path="contribs/LeosLiterak/TempFileAppender.java", vcs_system_ids=[self.vcs_id]).save()
+        self.file3 = File(path="src/main/java/org/apache/log4j/AsyncAppender.java", vcs_system_ids=[self.vcs_id]).save()
 
         shutil.rmtree(self.out_java, ignore_errors=True)
         shutil.rmtree(self.input_path_java, ignore_errors=True)

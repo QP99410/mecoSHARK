@@ -72,7 +72,7 @@ class SourcemeterParser(object):
         :return: commit_id (:class:`bson.objectid.ObjectId`)
         """
         try:
-            return Commit.objects(vcs_system_id=vcs_system_id, revision_hash=self.revision_hash).get().id
+            return Commit.objects(vcs_system_ids=vcs_system_id, revision_hash=self.revision_hash).get().id
         except DoesNotExist:
             logger.error("Commit with vcs_system_id %s and revision %s does not exist" %
                               (vcs_system_id, self.revision_hash))
@@ -110,7 +110,7 @@ class SourcemeterParser(object):
 
         # get all stored files of the project
         stored_files = {}
-        for file in File.objects(vcs_system_id=self.vcs_system_id):
+        for file in File.objects(vcs_system_ids=self.vcs_system_id):
             stored_files[file.path] = file.id
 
         return stored_files
@@ -273,7 +273,7 @@ class SourcemeterParser(object):
 
             try:
                 # Get file id
-                m_file = File.objects(path=file_path, vcs_system_id=self.vcs_system_id).get()
+                m_file = File.objects(path=file_path, vcs_system_ids=self.vcs_system_id).get()
 
                 # Get code entity state
                 identifier = get_code_entity_state_identifier(file_path, self.commit_id, m_file.id)

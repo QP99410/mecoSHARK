@@ -15,4 +15,4 @@ mv OpenStaticAnalyzer-4.0.0-x64-Linux openStaticAnalyzer
 cd $PLUGIN_PATH
 
 # Install testimpshark
-python3.5 $PLUGIN_PATH/setup.py install --user
+python3 $PLUGIN_PATH/setup.py install --user
